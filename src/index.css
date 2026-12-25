@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Prompt", "Noto Sans Thai", system-ui, sans-serif;
+  --font-sans: "Noto Sans Thai", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-ocean-50: #f0f8fc;
+  --color-ocean-100: #dff0f8;
+  --color-ocean-200: #c0e2f1;
+  --color-ocean-300: #8ecae6;
+  --color-ocean-500: #0ea5e9;
+  --color-ocean-600: #0284c7;
+  --color-ocean-700: #0369a1;
+  --color-ocean-900: #0b2e42;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Safe area helper for mobile bottom bar */
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+/* Aquatic bubble & fish swim animations (compositor-only: transform & opacity) */
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 12px, 0) scale(0.7);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.65;
+  }
+  80% {
+    opacity: 0.45;
+  }
+  100% {
+    transform: translate3d(var(--bubble-drift, 14px), -180px, 0) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes bubbleBurst {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.5);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--burst-x, 12px), -130px, 0) scale(1.25);
+    opacity: 0;
+  }
+}
+
+@keyframes swimDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(8px, -7px, 0) rotate(1.5deg);
+  }
+}
+
+@keyframes swimAcross {
+  0% {
+    transform: translate3d(-110%, 0, 0) scaleX(1);
+  }
+  49% {
+    transform: translate3d(105%, -8px, 0) scaleX(1);
+  }
+  50% {
+    transform: translate3d(105%, -8px, 0) scaleX(-1);
+  }
+  99% {
+    transform: translate3d(-110%, 4px, 0) scaleX(-1);
+  }
+  100% {
+    transform: translate3d(-110%, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes lightRay {
+  0%, 100% {
+    transform: skewX(-18deg) translate3d(0, 0, 0);
+    opacity: 0.22;
+  }
+  50% {
+    transform: skewX(-14deg) translate3d(18px, 0, 0);
+    opacity: 0.36;
+  }
+}
+
+@keyframes popIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.94) translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes slideUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes parcelBounce {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(6px, -6px, 0) rotate(2deg);
+  }
+  75% {
+    transform: translate3d(-4px, -3px, 0) rotate(-2deg);
+  }
+}
+
+.animate-bubble {
+  animation: bubbleRise var(--bubble-duration, 6s) ease-in infinite;
+  animation-delay: var(--bubble-delay, 0s);
+}
+
+.animate-bubble-burst {
+  animation: bubbleBurst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-swim {
+  animation: swimDrift var(--swim-duration, 4.5s) ease-in-out infinite;
+  animation-delay: var(--swim-delay, 0s);
+}
+
+.animate-light-ray {
+  animation: lightRay 7s ease-in-out infinite;
+}
+
+.animate-pop-in {
+  animation: popIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-slide-up {
+  animation: slideUp 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-parcel {
+  animation: parcelBounce 0.55s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-bubble,
+  .animate-bubble-burst,
+  .animate-swim,
+  .animate-light-ray,
+  .animate-pop-in,
+  .animate-slide-up,
+  .animate-parcel {
+    animation: none !important;
+    transition: none !important;
+  }
+}
